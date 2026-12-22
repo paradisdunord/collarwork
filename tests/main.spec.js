@@ -2,15 +2,16 @@ const assert = require('assert');
 
 // Mock browser environment to allow importing main.js
 global.window = {
-  top: {},
-  self: {},
   location: {}
 };
+global.window.top = global.window;
+global.window.self = global.window;
 global.document = {
   addEventListener: () => {},
   getElementById: () => null,
   querySelector: () => null,
-  querySelectorAll: () => []
+  querySelectorAll: () => [],
+  documentElement: { style: {} }
 };
 
 const { easeOutBack } = require('../main.js');

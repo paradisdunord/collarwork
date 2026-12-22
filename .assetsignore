@@ -1,0 +1,13 @@
+# Exclude internal repository, test, and config files from Cloudflare Workers Static Assets
+.git
+.gitignore
+.jules
+tests
+playwright.config.js
+report.md
+README.md
+gh-pages.json
+wrangler.jsonc
+package.json
+package-lock.json
+node_modules

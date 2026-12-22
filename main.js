@@ -39,7 +39,8 @@ function initMobileNav() {
 
   if (navToggle && navLinks) {
     navToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('is-open');
+      const isOpen = navLinks.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
     // Close mobile menu when a nav link is clicked
@@ -47,6 +48,7 @@ function initMobileNav() {
       link.addEventListener('click', () => {
         if (window.innerWidth <= 768) {
           navLinks.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
         }
       });
     });
@@ -155,35 +157,55 @@ function initPortfolioLightbox() {
   const modalOverlay = document.getElementById('modal-overlay');
 
   if (modal) {
+    let lastFocusedItem = null;
+
     const closeModal = () => {
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (lastFocusedItem && typeof lastFocusedItem.focus === 'function') {
+        lastFocusedItem.focus();
+      }
+      lastFocusedItem = null;
     };
 
     kineticItems.forEach(item => {
       // Use cursor pointer to indicate clickability
       item.style.cursor = 'pointer';
 
-      // Cache child references to avoid redundant DOM queries on click
+      // Cache child element references; read textContent at open time so language switches stay in sync
       const imgSrc = item.getAttribute('data-image');
       const titleEl = item.querySelector('.kinetic-title');
       const descEl = item.querySelector('.kinetic-desc');
-      const titleText = titleEl ? titleEl.textContent : '';
-      const descText = descEl ? descEl.textContent : '';
 
-      item.addEventListener('click', () => {
-        // Populate modal using cached values
-        if (imgSrc) modalImg.src = imgSrc;
+      const openModal = () => {
+        const titleText = titleEl ? titleEl.textContent : '';
+        const descText = descEl ? descEl.textContent : '';
+
+        if (imgSrc) {
+          modalImg.src = imgSrc;
+          modalImg.alt = titleText;
+        }
         modalTitle.textContent = titleText;
         if (modalDesc) {
           modalDesc.textContent = descText;
         }
 
-        // Open modal
+        lastFocusedItem = item;
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        if (modalClose && typeof modalClose.focus === 'function') {
+          modalClose.focus();
+        }
+      };
+
+      item.addEventListener('click', openModal);
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal();
+        }
       });
     });
 
@@ -199,11 +221,54 @@ function initPortfolioLightbox() {
   }
 }
 
+/**
+ * 5. Copy Email Button (Contact Page)
+ */
+function initCopyEmail() {
+  const copyBtn = document.getElementById('copy-email-btn');
+  if (!copyBtn) return;
+
+  let resetTimer = null;
+
+  copyBtn.addEventListener('click', async () => {
+    const email = copyBtn.getAttribute('data-email') || 'hello@collarworkdesign.com';
+    const labelSpan = copyBtn.querySelector('span');
+    const isFrench = document.documentElement.lang.startsWith('fr');
+    const copiedText = isFrench ? 'Courriel copié !' : 'Email Copied!';
+    const defaultText = isFrench ? 'Copier le courriel' : 'Copy Email';
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        const tempInput = document.createElement('input');
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+
+      if (labelSpan) labelSpan.textContent = copiedText;
+      copyBtn.classList.add('is-copied');
+
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        if (labelSpan) labelSpan.textContent = defaultText;
+        copyBtn.classList.remove('is-copied');
+      }, 2000);
+    } catch (_) {
+      // Fallback: leave mailto link accessible if clipboard access is denied
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initScrollToTop();
   initCursorReveal();
   initPortfolioLightbox();
+  initCopyEmail();
 });
 
 if (typeof module !== 'undefined' && module.exports) {
