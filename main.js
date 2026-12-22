@@ -199,11 +199,54 @@ function initPortfolioLightbox() {
   }
 }
 
+/**
+ * 5. Copy Email Button (Contact Page)
+ */
+function initCopyEmail() {
+  const copyBtn = document.getElementById('copy-email-btn');
+  if (!copyBtn) return;
+
+  let resetTimer = null;
+
+  copyBtn.addEventListener('click', async () => {
+    const email = copyBtn.getAttribute('data-email') || 'hello@collarworkdesign.com';
+    const labelSpan = copyBtn.querySelector('span');
+    const isFrench = document.documentElement.lang.startsWith('fr');
+    const copiedText = isFrench ? 'Courriel copié !' : 'Email Copied!';
+    const defaultText = isFrench ? 'Copier le courriel' : 'Copy Email';
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        const tempInput = document.createElement('input');
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+
+      if (labelSpan) labelSpan.textContent = copiedText;
+      copyBtn.classList.add('is-copied');
+
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        if (labelSpan) labelSpan.textContent = defaultText;
+        copyBtn.classList.remove('is-copied');
+      }, 2000);
+    } catch (_) {
+      // Fallback: leave mailto link accessible if clipboard access is denied
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initScrollToTop();
   initCursorReveal();
   initPortfolioLightbox();
+  initCopyEmail();
 });
 
 if (typeof module !== 'undefined' && module.exports) {
