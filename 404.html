@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://mailer.collarworkdesign.workers.dev; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; form-action 'self' https://mailer.collarworkdesign.workers.dev; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; form-action 'self'; object-src 'none'; base-uri 'self';">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="404 - Page not found." />
-  <title>404 Not Found | Collarwork</title>
+  <title>404 Not Found | Collarwork Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
   <link rel="icon" type="image/svg+xml" href="images/logos/favicon_collarwork.svg" />
 </head>
 <body>
@@ -27,13 +27,13 @@
         </picture>
       </a>
       <ul class="nav-links" id="nav-links">
-        <li><a href="index.html#portfolio" class="nav-link">Portfolio</a></li>
-        <li><a href="index.html#services" class="nav-link">Services</a></li>
-        <li><a href="index.html#work-with-us" class="nav-link">Work with Us</a></li>
-        <li><a href="index-fr.html" class="nav-link" style="font-weight: 700;">FR</a></li>
+        <li><a href="index.html#portfolio" class="nav-link" data-i18n="nav_portfolio">Portfolio</a></li>
+        <li><a href="index.html#services" class="nav-link" data-i18n="nav_services">Services</a></li>
+        <li><a href="contact.html" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+        <li><button id="lang-toggle" class="nav-link" style="font-weight: 700; background: none; border: none; cursor: pointer; color: inherit; font: inherit; padding: 0;" data-i18n="lang_toggle">FR</button></li>
       </ul>
-      <a href="index.html#work-with-us" class="btn btn-primary nav-cta">Start a Project</a>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+      <a href="contact.html" class="btn btn-primary nav-cta" data-i18n="nav_cta">Start a Project</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
       </button>
     </nav>
@@ -41,11 +41,11 @@
 
   <main class="legal-main" style="min-height: 60vh; display: flex; align-items: center; justify-content: center;">
     <div class="container" style="text-align: center;">
-      <div class="hero-label" style="justify-content: center;"><span class="utility-label">Error 404</span></div>
-      <h1 class="hero-headline" style="margin-top: 0.5rem;">DEAD <em class="hero-accent">END.</em></h1>
-      <p class="hero-body" style="margin: 0 auto 2rem; max-width: 500px;">The page you're looking for doesn't exist or has been moved. Let's get you back to the blueprint.</p>
+      <div class="hero-label" style="justify-content: center;"><span class="utility-label" data-i18n="not_found_label">Error 404</span></div>
+      <h1 class="hero-headline" style="margin-top: 0.5rem;" data-i18n="not_found_headline">DEAD <em class="hero-accent">END.</em></h1>
+      <p class="hero-body" style="margin: 0 auto 2rem; max-width: 500px;" data-i18n="not_found_body">The page you're looking for doesn't exist or has been moved. Let's get you back to the blueprint.</p>
       <a href="index.html" class="btn btn-primary">
-        Return to Home
+        <span data-i18n="not_found_cta">Return to Home</span>
         <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
           <path d="M5 12h14M12 5l7 7-7 7" />
         </svg>
@@ -61,37 +61,37 @@
           <img src="images/logos/logo-simple-white.svg" alt="Collarwork Design" class="logo-img"
             style="height: 32px; width: auto;" />
         </a>
-        <p class="footer-tagline">From the north.</p>
+        <p class="footer-tagline" data-i18n="footer_tagline">From the north.</p>
       </div>
       <div class="footer-links-group">
-        <span class="utility-label footer-group-label">Navigation</span>
+        <span class="utility-label footer-group-label" data-i18n="footer_nav">Navigation</span>
         <ul class="footer-links">
-          <li><a href="index.html#portfolio">Portfolio</a></li>
-          <li><a href="index.html#services">Services</a></li>
-          <li><a href="index.html#work-with-us">Work with Us</a></li>
+          <li><a href="index.html#portfolio" data-i18n="nav_portfolio">Portfolio</a></li>
+          <li><a href="index.html#services" data-i18n="nav_services">Services</a></li>
+          <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
         </ul>
       </div>
       <div class="footer-links-group">
-        <span class="utility-label footer-group-label">Legal</span>
+        <span class="utility-label footer-group-label" data-i18n="footer_legal">Legal</span>
         <ul class="footer-links">
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="privacy.html" data-i18n="footer_link_privacy">Privacy Policy</a></li>
+          <li><a href="terms.html" data-i18n="footer_link_terms">Terms of Service</a></li>
         </ul>
       </div>
       <div class="footer-links-group">
-        <span class="utility-label footer-group-label">Social</span>
+        <span class="utility-label footer-group-label" data-i18n="footer_social">Social</span>
         <ul class="footer-links">
           <li><a href="https://www.instagram.com/collarworkdesign/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom container">
-      <span class="utility-label footer-copy">© 2021 Collarwork Design (collarworkdesign.com). All rights
-        reserved.</span>
-      <span class="utility-label footer-copy">Built with precision.</span>
+      <span class="utility-label footer-copy" data-i18n="footer_copy_1">© 2026 Collarwork<br>All rights reserved.</span>
+      <span class="utility-label footer-copy" data-i18n="footer_copy_2">Built with precision.</span>
     </div>
   </footer>
 
+  <script src="lang.js" defer></script>
   <script src="main.js" defer></script>
 </body>
 </html>

@@ -26,6 +26,9 @@ const { initPortfolioLightbox } = require('../main.js');
 test('Portfolio Lightbox Initialization (Unit)', async (t) => {
   await t.test('should attach click listeners to kinetic items and populate modal', () => {
     let clickHandler = null;
+    let keydownHandler = null;
+    const titleNode = { textContent: 'Test Title' };
+    const descNode = { textContent: 'Test Description' };
     const item = {
       style: {},
       getAttribute: (attr) => {
@@ -33,12 +36,13 @@ test('Portfolio Lightbox Initialization (Unit)', async (t) => {
         return null;
       },
       querySelector: (selector) => {
-        if (selector === '.kinetic-title') return { textContent: 'Test Title' };
-        if (selector === '.kinetic-desc') return { textContent: 'Test Description' };
+        if (selector === '.kinetic-title') return titleNode;
+        if (selector === '.kinetic-desc') return descNode;
         return null;
       },
       addEventListener: (event, handler) => {
         if (event === 'click') clickHandler = handler;
+        if (event === 'keydown') keydownHandler = handler;
       }
     };
 
@@ -75,6 +79,7 @@ test('Portfolio Lightbox Initialization (Unit)', async (t) => {
 
     assert.strictEqual(item.style.cursor, 'pointer');
     assert.ok(clickHandler, 'Click handler should be attached');
+    assert.ok(keydownHandler, 'Keydown handler should be attached');
 
     // Trigger click
     clickHandler();
@@ -85,5 +90,14 @@ test('Portfolio Lightbox Initialization (Unit)', async (t) => {
     assert.ok(modal.classes.includes('is-open'));
     assert.strictEqual(modal.attrs['aria-hidden'], 'false');
     assert.strictEqual(global.document.body.style.overflow, 'hidden');
+
+    // Simulate language switch updating DOM textContent, then reopen via keyboard
+    titleNode.textContent = 'Titre Test';
+    descNode.textContent = 'Description Test';
+    let prevented = false;
+    keydownHandler({ key: 'Enter', preventDefault: () => { prevented = true; } });
+    assert.strictEqual(prevented, true);
+    assert.strictEqual(modalTitle.textContent, 'Titre Test');
+    assert.strictEqual(modalDesc.textContent, 'Description Test');
   });
 });

@@ -39,7 +39,8 @@ function initMobileNav() {
 
   if (navToggle && navLinks) {
     navToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('is-open');
+      const isOpen = navLinks.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
     // Close mobile menu when a nav link is clicked
@@ -47,6 +48,7 @@ function initMobileNav() {
       link.addEventListener('click', () => {
         if (window.innerWidth <= 768) {
           navLinks.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
         }
       });
     });
@@ -155,35 +157,55 @@ function initPortfolioLightbox() {
   const modalOverlay = document.getElementById('modal-overlay');
 
   if (modal) {
+    let lastFocusedItem = null;
+
     const closeModal = () => {
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (lastFocusedItem && typeof lastFocusedItem.focus === 'function') {
+        lastFocusedItem.focus();
+      }
+      lastFocusedItem = null;
     };
 
     kineticItems.forEach(item => {
       // Use cursor pointer to indicate clickability
       item.style.cursor = 'pointer';
 
-      // Cache child references to avoid redundant DOM queries on click
+      // Cache child element references; read textContent at open time so language switches stay in sync
       const imgSrc = item.getAttribute('data-image');
       const titleEl = item.querySelector('.kinetic-title');
       const descEl = item.querySelector('.kinetic-desc');
-      const titleText = titleEl ? titleEl.textContent : '';
-      const descText = descEl ? descEl.textContent : '';
 
-      item.addEventListener('click', () => {
-        // Populate modal using cached values
-        if (imgSrc) modalImg.src = imgSrc;
+      const openModal = () => {
+        const titleText = titleEl ? titleEl.textContent : '';
+        const descText = descEl ? descEl.textContent : '';
+
+        if (imgSrc) {
+          modalImg.src = imgSrc;
+          modalImg.alt = titleText;
+        }
         modalTitle.textContent = titleText;
         if (modalDesc) {
           modalDesc.textContent = descText;
         }
 
-        // Open modal
+        lastFocusedItem = item;
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        if (modalClose && typeof modalClose.focus === 'function') {
+          modalClose.focus();
+        }
+      };
+
+      item.addEventListener('click', openModal);
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal();
+        }
       });
     });
 

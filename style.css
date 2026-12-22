@@ -441,6 +441,7 @@ ul {
   }
   .portfolio-kinetic-list:hover .kinetic-item {
     opacity: 1; /* Disable dimming on mobile where hover gets stuck */
+    filter: none;
   }
   .portfolio-kinetic-list .kinetic-item:hover {
     transform: none; /* Disable shift */
@@ -457,6 +458,11 @@ ul {
   .kinetic-year {
     order: -1; /* Move year up above title */
   }
+}
+
+.kinetic-item:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 4px;
 }
 
 /* ═══════════════════════════ SERVICES ══════════════════════════════ */
@@ -715,14 +721,14 @@ ul {
 }
 
 .footer-tagline {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.7);
   font-size: 0.95rem;
   line-height: 1.6;
   max-width: 250px;
 }
 
 .footer-group-label {
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.65);
   margin-bottom: 1.5rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -735,7 +741,7 @@ ul {
 }
 
 .footer-links a {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.8);
   font-size: 0.9rem;
   position: relative;
   transition: color 0.3s ease;
@@ -766,14 +772,14 @@ ul {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding-top: 30px;
   position: relative;
   z-index: 1;
 }
 
 .footer-copy {
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.65);
   font-size: 0.85rem;
   line-height: 1.6;
 }
@@ -1218,5 +1224,15 @@ a.contact-detail-item:hover {
 
   .logo-mobile {
     display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
   }
 }

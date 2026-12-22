@@ -19,19 +19,19 @@ const translations = {
     "portfolio_label": "Selected Clients",
     "portfolio_subtext": "Here are a few curated clients with who we have done some projects to display our work.",
     "port_01_label": "Illustration",
-    "port_01_desc": "With the goal to reach a new audience during a large scale event happening in Whitehorse, <i>l'Aurore boréale</i> wa looking for a design that felt fresh and could reach a younger audience.",
+    "port_01_desc": "With the goal to reach a new audience during a large-scale event happening in Whitehorse, <i>l'Aurore boréale</i> was looking for a design that felt fresh and could reach a younger audience.",
     "port_01_tag1": "DESIGN",
     "port_01_tag2": "STICKERS",
     "port_02_label": "Branding",
-    "port_02_desc": "This local business in the tourism industry, became Wild up, a fully established brand. We built the brand, starting with the name to every other details.",
+    "port_02_desc": "This local business in the tourism industry became Wild Up, a fully established brand. We built the brand, starting with the name down to every last detail.",
     "port_02_tag1": "BRANDING",
     "port_02_tag2": "DESIGN",
     "port_03_label": "Branding",
-    "port_03_desc": "Handcrafted creation deserve a handcrafted design for their brand. This skilled artisan needed an image that could handle her imagination",
+    "port_03_desc": "Handcrafted creations deserve a handcrafted brand design. This skilled artisan needed an identity that could match her imagination.",
     "port_03_tag1": "BRANDING",
     "port_03_tag2": "DESIGN",
     "port_04_label": "Graphic Design",
-    "port_04_desc": "A common collaboration with the Société d'hisoitre francophone du Yukon to create, edit develop their ideas and expos.",
+    "port_04_desc": "A recurring collaboration with the Société d'histoire francophone du Yukon to create, edit, and develop their ideas and exhibitions.",
     "port_04_tag1": "LOCAL",
     "port_04_tag2": "DIGITAL",
     "port_04_title": "Société d'histoire francophone du Yukon",
@@ -75,7 +75,11 @@ const translations = {
     "contact_copy_btn": "Copy Email",
     "contact_meta_location": "Location",
     "contact_info_label_2": "Response Time",
-    "contact_info_text_2": "We typically respond within 24–48 hours during business days."
+    "contact_info_text_2": "We typically respond within 24–48 hours during business days.",
+    "not_found_label": "Error 404",
+    "not_found_headline": "DEAD <em class=\"hero-accent\">END.</em>",
+    "not_found_body": "The page you're looking for doesn't exist or has been moved. Let's get you back to the blueprint.",
+    "not_found_cta": "Return to Home"
   },
   fr: {
     "meta_desc": "Un studio de design graphique et vidéo basé à Whitehorse. Spécialisé en image de marque, esthétique numérique épurée et impression professionnelle.",
@@ -101,7 +105,7 @@ const translations = {
     "port_01_tag1": "DESIGN",
     "port_01_tag2": "AUTOCOLLANTS",
     "port_02_label": "Image de marque",
-    "port_02_desc": "Cette entreprise locale de l'industrie touristique est devenue Wild up, une marque pleinement établie. Nous avons bâti la marque, en commençant par le nom jusqu'à tous les autres détails.",
+    "port_02_desc": "Cette entreprise locale de l'industrie touristique est devenue Wild Up, une marque pleinement établie. Nous avons bâti la marque, en commençant par le nom jusqu'à tous les autres détails.",
     "port_02_tag1": "IDENTITÉ",
     "port_02_tag2": "DESIGN",
     "port_03_label": "Image de marque",
@@ -109,7 +113,7 @@ const translations = {
     "port_03_tag1": "IDENTITÉ",
     "port_03_tag2": "MARQUE",
     "port_04_label": "Design Graphique",
-    "port_04_desc": "Une collaboration commune avec la Société d'histoire francophone du Yukon pour créer, éditer et développer leurs idées et expositions.",
+    "port_04_desc": "Une collaboration régulière avec la Société d'histoire francophone du Yukon pour créer, éditer et développer leurs idées et expositions.",
     "port_04_tag1": "LOCAL",
     "port_04_tag2": "NUMÉRIQUE",
     "port_04_title": "Société d'histoire francophone du Yukon",
@@ -153,7 +157,11 @@ const translations = {
     "contact_copy_btn": "Copier le courriel",
     "contact_meta_location": "Emplacement",
     "contact_info_label_2": "Délai de réponse",
-    "contact_info_text_2": "Nous répondons généralement dans un délai de 24 à 48 heures ouvrables."
+    "contact_info_text_2": "Nous répondons généralement dans un délai de 24 à 48 heures ouvrables.",
+    "not_found_label": "Erreur 404",
+    "not_found_headline": "CUL-DE-<em class=\"hero-accent\">SAC.</em>",
+    "not_found_body": "La page que vous cherchez n'existe pas ou a été déplacée. Revenons au plan de départ.",
+    "not_found_cta": "Retour à l'accueil"
   }
 };
 
