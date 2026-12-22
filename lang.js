@@ -17,29 +17,15 @@ const translations = {
     "about_stat_2": "Clients",
     "about_stat_3": "Languages",
     "portfolio_label": "Selected Clients",
-    "portfolio_subtext": "Here are a few curated clients with who we have done some projects to display our work.",
-    "port_01_label": "Illustration",
     "port_01_desc": "With the goal to reach a new audience during a large-scale event happening in Whitehorse, <i>l'Aurore boréale</i> was looking for a design that felt fresh and could reach a younger audience.",
     "port_01_tag1": "DESIGN",
-    "port_01_tag2": "STICKERS",
-    "port_02_label": "Branding",
     "port_02_desc": "This local business in the tourism industry became Wild Up, a fully established brand. We built the brand, starting with the name down to every last detail.",
     "port_02_tag1": "BRANDING",
-    "port_02_tag2": "DESIGN",
-    "port_03_label": "Branding",
     "port_03_desc": "Handcrafted creations deserve a handcrafted brand design. This skilled artisan needed an identity that could match her imagination.",
     "port_03_tag1": "BRANDING",
-    "port_03_tag2": "DESIGN",
-    "port_04_label": "Graphic Design",
     "port_04_desc": "A recurring collaboration with the Société d'histoire francophone du Yukon to create, edit, and develop their ideas and exhibitions.",
     "port_04_tag1": "LOCAL",
-    "port_04_tag2": "DIGITAL",
     "port_04_title": "Société d'histoire francophone du Yukon",
-    "port_05_label": "Case Study",
-    "port_05_desc": "Currently in development. Coming soon.",
-    "port_05_tag1": "SYSTEMS",
-    "port_05_tag2": "PRINT",
-    "port_05_title": "Project Epsilon",
     "services_label": "Services",
     "services_subtext": "Select a service. We'll grab the tools and map out your blueprint.",
     "serv_01_title": "Graphic Design",
@@ -54,7 +40,6 @@ const translations = {
     "serv_03_desc": "On-site documentation and straightforward storytelling. We handle the shooting and editing for interviews, event coverage, and promotional ads, delivering polished photo and video content ready for your audience.",
     "serv_03_tag2": "VIDEO",
     "serv_03_tag3": "PHOTOGRAPHY",
-    "contact_label": "New Inquiry",
     "contact_headline": "LET'S BUILD<br>SOMETHING<br>THAT LASTS.",
     "contact_subtext": "We're built on the handshake. Tell us your goals, and we'll bring the hard work and integrity to make it happen.",
     "contact_info": "<a href=\"mailto:hello@collarworkdesign.com\">hello@collarworkdesign.com</a><br><a href=\"https://www.instagram.com/collarworkdesign/\" target=\"_blank\" rel=\"noopener noreferrer\">@collarworkdesign</a><br>Whitehorse, Yukon | Québec",
@@ -99,29 +84,15 @@ const translations = {
     "about_stat_2": "Clients",
     "about_stat_3": "Langues",
     "portfolio_label": "Réalisations",
-    "portfolio_subtext": "Un aperçu de nos marques robustes, interfaces techniques durables et identités honnêtes.",
-    "port_01_label": "Illustration",
     "port_01_desc": "Dans le but d'atteindre un nouveau public lors d'un événement à grande échelle se déroulant à Whitehorse, <i>l'Aurore boréale</i> cherchait un design frais pouvant rejoindre un public plus jeune.",
     "port_01_tag1": "DESIGN",
-    "port_01_tag2": "AUTOCOLLANTS",
-    "port_02_label": "Image de marque",
     "port_02_desc": "Cette entreprise locale de l'industrie touristique est devenue Wild Up, une marque pleinement établie. Nous avons bâti la marque, en commençant par le nom jusqu'à tous les autres détails.",
     "port_02_tag1": "IDENTITÉ",
-    "port_02_tag2": "DESIGN",
-    "port_03_label": "Image de marque",
     "port_03_desc": "Les créations artisanales méritent un design artisanal pour leur marque. Cette artisane qualifiée avait besoin d'une image à la hauteur de son imagination.",
     "port_03_tag1": "IDENTITÉ",
-    "port_03_tag2": "MARQUE",
-    "port_04_label": "Design Graphique",
     "port_04_desc": "Une collaboration régulière avec la Société d'histoire francophone du Yukon pour créer, éditer et développer leurs idées et expositions.",
     "port_04_tag1": "LOCAL",
-    "port_04_tag2": "NUMÉRIQUE",
     "port_04_title": "Société d'histoire francophone du Yukon",
-    "port_05_label": "Étude de cas",
-    "port_05_desc": "Actuellement en développement. À venir.",
-    "port_05_tag1": "SYSTÈMES",
-    "port_05_tag2": "IMPRESSION",
-    "port_05_title": "Projet Epsilon",
     "services_label": "Services",
     "services_subtext": "Sélectionnez un service. On sort les outils et on trace votre plan.",
     "serv_01_title": "Design Graphique",
@@ -136,7 +107,6 @@ const translations = {
     "serv_03_desc": "Documentation sur site et storytelling direct. Nous gérons le tournage et le montage d'entrevues, la couverture d'événements et les publicités promotionnelles, en livrant un contenu photo et vidéo soigné, prêt pour votre public.",
     "serv_03_tag2": "VIDÉO",
     "serv_03_tag3": "PHOTOGRAPHIE",
-    "contact_label": "Nouvelle Demande",
     "contact_headline": "BÂTISSONS<br>QUELQUE CHOSE<br>QUI DURE.",
     "contact_subtext": "On base tout sur une bonne poignée de main. Parlez-nous de vos objectifs, et on amènera le travail acharné et l'intégrité pour les réaliser.",
     "contact_info": "<a href=\"mailto:hello@collarworkdesign.com\">hello@collarworkdesign.com</a><br><a href=\"https://www.instagram.com/collarworkdesign/\" target=\"_blank\" rel=\"noopener noreferrer\">@collarworkdesign</a><br>Whitehorse, Yukon | Québec",
@@ -165,11 +135,27 @@ const translations = {
   }
 };
 
+function readStoredLang() {
+  try {
+    return localStorage.getItem('collarwork_lang');
+  } catch (_) {
+    return null;
+  }
+}
+
+function writeStoredLang(lang) {
+  try {
+    localStorage.setItem('collarwork_lang', lang);
+  } catch (_) {
+    // Ignore storage errors in restricted browsing contexts
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // Determine language, default to 'en'
   // Validate against safelist to prevent Object Prototype Pollution / XSS
   const validLangs = ['en', 'fr'];
-  let storedLang = localStorage.getItem('collarwork_lang');
+  const storedLang = readStoredLang();
   let currentLang = validLangs.includes(storedLang) ? storedLang : 'en';
   setLanguage(currentLang);
 
@@ -190,10 +176,10 @@ let cachedOgDesc = null;
 let cachedTwitterDesc = null;
 let isMetaCached = false;
 
-// Security whitelists for sanitizeToFragment
+// Security allowlists for sanitizeToFragment
 const allowedTags = new Set(['BR', 'EM', 'I', 'SPAN', 'A']);
 const allowedAttributes = new Set(['class', 'href', 'target', 'rel']);
-
+const allowedProtocols = ['http:', 'https:', 'mailto:', 'tel:'];
 
 function sanitizeToFragment(html) {
   const template = document.createElement('template');
@@ -206,23 +192,32 @@ function sanitizeToFragment(html) {
         node.remove();
         return;
       }
+
+      let hasBlankTarget = false;
       for (const attr of Array.from(node.attributes)) {
-        if (!allowedAttributes.has(attr.name)) {
+        const attrName = attr.name.toLowerCase();
+        if (!allowedAttributes.has(attrName)) {
           node.removeAttribute(attr.name);
-        } else if (attr.name === 'href') {
-          // 🛡️ Sentinel: Enhance XSS protection using a strict protocol allowlist instead of a blocklist
+        } else if (attrName === 'href') {
+          // Strict protocol allowlist and block protocol-relative URLs (//evil.com)
           const strippedValue = attr.value.replace(/[\x00-\x20\s]+/g, '').toLowerCase();
 
-          // Check if it has a protocol (contains ':')
-          if (strippedValue.includes(':')) {
-            const allowedProtocols = ['http:', 'https:', 'mailto:', 'tel:'];
+          if (strippedValue.startsWith('//')) {
+            node.removeAttribute(attr.name);
+          } else if (strippedValue.includes(':')) {
             const hasAllowedProtocol = allowedProtocols.some(protocol => strippedValue.startsWith(protocol));
-
             if (!hasAllowedProtocol) {
               node.removeAttribute(attr.name);
             }
           }
+        } else if (attrName === 'target' && attr.value.trim().toLowerCase() === '_blank') {
+          hasBlankTarget = true;
         }
+      }
+
+      // Enforce reverse-tabnabbing protection whenever target="_blank" is allowed
+      if (hasBlankTarget && typeof node.setAttribute === 'function') {
+        node.setAttribute('rel', 'noopener noreferrer');
       }
     }
     const children = Array.from(node.childNodes);
@@ -240,13 +235,13 @@ function sanitizeToFragment(html) {
 }
 
 function setLanguage(lang) {
-  // Store preference
-  localStorage.setItem('collarwork_lang', lang);
-  document.documentElement.lang = lang === 'en' ? 'en' : 'fr-CA';
-
   if (!Object.prototype.hasOwnProperty.call(translations, lang)) {
     return;
   }
+
+  // Store preference
+  writeStoredLang(lang);
+  document.documentElement.lang = lang === 'en' ? 'en' : 'fr-CA';
 
   const currentTranslations = translations[lang];
 
@@ -257,25 +252,27 @@ function setLanguage(lang) {
   cachedElements.forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (Object.prototype.hasOwnProperty.call(currentTranslations, key)) {
-      // Use innerHTML because some translations contain `<br>` or `<i>` tags
       el.replaceChildren(sanitizeToFragment(currentTranslations[key]));
     }
   });
 
+  // Translate Meta Description on homepage (avoid clobbering page-specific descriptions)
+  const pathname = (typeof window !== 'undefined' && window.location && window.location.pathname) ? window.location.pathname : '/';
+  const isHomePage = pathname === '/' || pathname.endsWith('/index.html') || pathname === 'index.html';
 
+  if (isHomePage) {
+    if (!isMetaCached) {
+      cachedMetaDesc = document.querySelector('meta[name="description"]');
+      cachedOgDesc = document.querySelector('meta[property="og:description"]');
+      cachedTwitterDesc = document.querySelector('meta[property="twitter:description"]');
+      isMetaCached = true;
+    }
 
-  // Translate Meta Description
-  if (!isMetaCached) {
-    cachedMetaDesc = document.querySelector('meta[name="description"]');
-    cachedOgDesc = document.querySelector('meta[property="og:description"]');
-    cachedTwitterDesc = document.querySelector('meta[property="twitter:description"]');
-    isMetaCached = true;
-  }
-
-  if (cachedMetaDesc && Object.prototype.hasOwnProperty.call(currentTranslations, "meta_desc")) {
-    cachedMetaDesc.content = currentTranslations["meta_desc"];
-    if (cachedOgDesc) cachedOgDesc.content = currentTranslations["meta_desc"];
-    if (cachedTwitterDesc) cachedTwitterDesc.content = currentTranslations["meta_desc"];
+    if (cachedMetaDesc && Object.prototype.hasOwnProperty.call(currentTranslations, "meta_desc")) {
+      cachedMetaDesc.content = currentTranslations["meta_desc"];
+      if (cachedOgDesc) cachedOgDesc.content = currentTranslations["meta_desc"];
+      if (cachedTwitterDesc) cachedTwitterDesc.content = currentTranslations["meta_desc"];
+    }
   }
 }
 

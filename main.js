@@ -21,12 +21,28 @@ if (typeof module !== 'undefined' && module.exports) {
 
 
 // Anti-Clickjacking: Frame-busting script
-// Required because GitHub Pages doesn't allow X-Frame-Options headers
-// and CSP <meta> tags don't support the frame-ancestors directive.
+// Defense-in-depth alongside X-Frame-Options and HTTP CSP frame-ancestors
 if (typeof window !== 'undefined' && window.top !== window.self) {
-  // Hide content immediately in case top.location redirect is blocked by sandbox attributes
-  document.documentElement.style.display = 'none';
-  window.top.location = window.self.location;
+  if (typeof document !== 'undefined' && document.documentElement && document.documentElement.style) {
+    document.documentElement.style.display = 'none';
+  }
+  try {
+    window.top.location = window.self.location;
+  } catch (_) {
+    // Sandboxed cross-origin frame blocked top navigation; content stays hidden
+  }
+}
+
+const SAFE_IMAGE_PATH = /^(?:\.?\/)?images\/[a-zA-Z0-9._/-]+$/;
+
+function isSafeImagePath(src) {
+  return typeof src === 'string' && SAFE_IMAGE_PATH.test(src) && !src.includes('..');
+}
+
+function prefersReducedMotion() {
+  return typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 /**
@@ -60,79 +76,100 @@ function initMobileNav() {
  */
 function initScrollToTop() {
   const navLogos = document.querySelectorAll('.nav-logo');
+  let activeFrameId = null;
 
   navLogos.forEach(logo => {
     logo.addEventListener('click', (e) => {
       // If the link points to index.html and we're NOT on the homepage, let standard navigation happen
       const href = logo.getAttribute('href');
       const isIndexPage = window.location.pathname.endsWith('index.html') || window.location.pathname === '/';
-      if (href === 'index.html' && !isIndexPage) {
-        return; 
+      if ((href === 'index.html' || href === 'index.html#top') && !isIndexPage) {
+        return;
       }
 
       e.preventDefault();
-      
+
       const startY = window.scrollY;
       if (startY <= 0) return;
-      
-      const duration = 500; // Hyper fast (500ms)
+
+      if (prefersReducedMotion()) {
+        window.scrollTo(0, 0);
+        return;
+      }
+
+      if (activeFrameId !== null) {
+        cancelAnimationFrame(activeFrameId);
+      }
+
+      const duration = 500;
       let startTime = null;
 
       const step = (timestamp) => {
         if (!startTime) startTime = timestamp;
         const progress = timestamp - startTime;
-        let t = Math.min(progress / duration, 1);
-        
-        let easedT = easeOutBack(t);
-        let targetY = startY * (1 - easedT);
+        const t = Math.min(progress / duration, 1);
+
+        const easedT = easeOutBack(t);
+        const targetY = startY * (1 - easedT);
 
         if (targetY < 0) {
-          // We overshot the top (targetY is negative). 
-          // Since we can't scroll past 0, simulate the camera going "past" the top by pushing the body down.
           window.scrollTo(0, 0);
-          document.body.style.transform = `translateY(${-targetY}px)`;
+          document.body.style.transform = `translateY(${Math.min(-targetY, 32)}px)`;
         } else {
           window.scrollTo(0, targetY);
           document.body.style.transform = '';
         }
 
         if (progress < duration) {
-          requestAnimationFrame(step);
+          activeFrameId = requestAnimationFrame(step);
         } else {
           window.scrollTo(0, 0);
           document.body.style.transform = '';
+          activeFrameId = null;
         }
       };
 
-      requestAnimationFrame(step);
+      activeFrameId = requestAnimationFrame(step);
     });
   });
 }
 
 /**
- * 3. Interactive Typographic List (Cursor Reveal)
+ * 3. Interactive Typographic List (GPU-Composited Cursor Reveal)
  */
 function initCursorReveal() {
+  if (typeof window.matchMedia === 'function' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    return;
+  }
+
   const kineticList = document.querySelector('.portfolio-kinetic-list');
   const cursorImg = document.getElementById('cursor-reveal-img');
-  
+
   if (kineticList && cursorImg) {
     const items = kineticList.querySelectorAll('.kinetic-item');
-    
-    // Mouse tracking over the entire list area
+    let rafId = null;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    const updatePosition = () => {
+      cursorImg.style.setProperty('--cursor-x', `${pointerX}px`);
+      cursorImg.style.setProperty('--cursor-y', `${pointerY}px`);
+      rafId = null;
+    };
+
     kineticList.addEventListener('mousemove', (e) => {
-      // Use clientX/Y for fixed positioning against the viewport
-      const x = e.clientX;
-      const y = e.clientY;
-      cursorImg.style.left = `${x}px`;
-      cursorImg.style.top = `${y}px`;
-    });
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updatePosition);
+      }
+    }, { passive: true });
 
     items.forEach(item => {
       item.addEventListener('mouseenter', () => {
         const imgSrc = item.getAttribute('data-image');
-        if (imgSrc) {
-          cursorImg.style.backgroundImage = `url(${imgSrc})`;
+        if (isSafeImagePath(imgSrc)) {
+          cursorImg.style.backgroundImage = `url("${imgSrc}")`;
           cursorImg.classList.add('is-active');
         }
       });
@@ -243,6 +280,9 @@ function initCopyEmail() {
       } else {
         const tempInput = document.createElement('input');
         tempInput.value = email;
+        tempInput.setAttribute('readonly', '');
+        tempInput.setAttribute('aria-hidden', 'true');
+        tempInput.className = 'sr-only-copy';
         document.body.appendChild(tempInput);
         tempInput.select();
         document.execCommand('copy');
@@ -274,6 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     easeOutBack,
-    initPortfolioLightbox
+    initPortfolioLightbox,
+    isSafeImagePath
   };
 }

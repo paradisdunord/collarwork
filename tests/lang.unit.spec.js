@@ -231,6 +231,41 @@ describe('sanitizeToFragment (Unit)', () => {
     global.document.createElement = originalCreateElement;
   });
 
+  test('should block protocol-relative URLs and enforce noopener noreferrer on target=_blank', () => {
+    const template = document.createElement('template');
+
+    const protoRel = new MockNode(global.Node.ELEMENT_NODE, 'A');
+    protoRel.attributes = [{ name: 'HREF', value: '//evil.example/phish' }];
+
+    const blankLink = new MockNode(global.Node.ELEMENT_NODE, 'A');
+    blankLink.attributes = [
+      { name: 'href', value: 'https://example.com' },
+      { name: 'target', value: '_blank' }
+    ];
+    blankLink.setAttribute = (name, value) => {
+      const existing = blankLink.attributes.find(a => a.name === name);
+      if (existing) {
+        existing.value = value;
+      } else {
+        blankLink.attributes.push({ name, value });
+      }
+    };
+
+    template.content.appendChild(protoRel);
+    template.content.appendChild(blankLink);
+
+    const originalCreateElement = global.document.createElement;
+    global.document.createElement = (tag) => tag === 'template' ? template : originalCreateElement(tag);
+
+    sanitizeToFragment('...ignored...');
+
+    assert.strictEqual(protoRel.attributes.length, 0, 'Should block protocol-relative // URLs');
+    const relAttr = blankLink.attributes.find(a => a.name === 'rel');
+    assert.ok(relAttr && relAttr.value === 'noopener noreferrer', 'Should enforce rel="noopener noreferrer" on target="_blank"');
+
+    global.document.createElement = originalCreateElement;
+  });
+
   test('should remove elements that are not allowed even if they contain allowed ones', () => {
     const template = document.createElement('template');
     const div = new MockNode(global.Node.ELEMENT_NODE, 'DIV');
