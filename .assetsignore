@@ -1,5 +1,6 @@
 # Exclude internal repository, test, and config files from Cloudflare Workers Static Assets
 .git
+.github
 .gitignore
 .jules
 tests

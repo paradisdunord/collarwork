@@ -1,0 +1,103 @@
+name: Syntax Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-check:
+    name: Validate Wrangler JSON & HTML Markup
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate wrangler.jsonc syntax
+        run: |
+          node <<'EOF'
+          const fs = require('fs');
+          const raw = fs.readFileSync('wrangler.jsonc', 'utf8');
+          // Strip JSONC comments while preserving string literals
+          const stripped = raw.replace(/"(?:\\.|[^"\\])*"|\/\/[^\r\n]*|\/\*[\s\S]*?\*\//g, (m) =>
+            m.startsWith('"') ? m : ''
+          );
+          const config = JSON.parse(stripped);
+          if (!config || typeof config !== 'object' || Array.isArray(config)) {
+            throw new Error('wrangler.jsonc must be a JSON object');
+          }
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(config.compatibility_date || '')) {
+            throw new Error('wrangler.jsonc has invalid compatibility_date');
+          }
+          console.log('wrangler.jsonc valid:', config.name, config.compatibility_date);
+          EOF
+
+      - name: Validate HTML markup
+        run: |
+          node <<'EOF'
+          const fs = require('fs');
+          const voidTags = new Set([
+            'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
+            'link', 'meta', 'param', 'source', 'track', 'wbr'
+          ]);
+          const htmlFiles = fs.readdirSync('.').filter((f) => f.endsWith('.html')).sort();
+          if (htmlFiles.length === 0) {
+            throw new Error('No HTML files found');
+          }
+          let errors = 0;
+
+          for (const file of htmlFiles) {
+            const raw = fs.readFileSync(file, 'utf8');
+            if (!/^\s*<!DOCTYPE html>/i.test(raw)) {
+              console.error(`${file}: missing <!DOCTYPE html>`);
+              errors++;
+            }
+
+            const ids = [...raw.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+            const dupIds = ids.filter((id, i) => ids.indexOf(id) !== i);
+            if (dupIds.length > 0) {
+              console.error(`${file}: duplicate IDs: ${dupIds.join(', ')}`);
+              errors++;
+            }
+
+            const cleaned = raw.replace(/<!--[\s\S]*?-->/g, '');
+            const stack = [];
+            const tagRe = /<(\/)?([a-zA-Z][a-zA-Z0-9-]*)(?:\s(?:[^"'>]|"[^"]*"|'[^']*')*)?>/g;
+            let match;
+            while ((match = tagRe.exec(cleaned)) !== null) {
+              const isClosing = Boolean(match[1]);
+              const tag = match[2].toLowerCase();
+              const isSelfClosing = match[0].endsWith('/>');
+
+              if (voidTags.has(tag) || isSelfClosing) continue;
+              if (!isClosing) {
+                stack.push(tag);
+              } else {
+                const last = stack.pop();
+                if (last !== tag) {
+                  console.error(`${file}: mismatched tag </${tag}> (expected </${last || 'none'}>)`);
+                  errors++;
+                  break;
+                }
+              }
+            }
+
+            if (stack.length > 0) {
+              console.error(`${file}: unclosed tags: ${stack.join(', ')}`);
+              errors++;
+            } else {
+              console.log(`${file}: OK`);
+            }
+          }
+
+          if (errors > 0) process.exit(1);
+          EOF
